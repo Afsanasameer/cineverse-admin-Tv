@@ -1,16 +1,25 @@
-# Maven / Java
-backend/target/
-backend/data/
-*.jar
-*.class
+# Dependencies
+node_modules/
 
-# Node / React
-frontend/node_modules/
+# Build outputs
 frontend/dist/
+frontend/.vite/
+backend/target/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment & IDE
 .env
 .env.local
-
-# IDE & OS
+local.properties
+.DS_Store
 .idea/
 .vscode/
-.DS_Store
+*.iml
+
+# Local H2 database files
+backend/data/
+*.mv.db
+*.trace.db

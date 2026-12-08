@@ -19,8 +19,8 @@ public class AdminAuthController {
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, String>> login(@RequestBody Map<String, String> body) {
-        String username = body.getOrDefault("username", "");
-        String password = body.getOrDefault("password", "");
+        String username = body.getOrDefault("username", "").trim();
+        String password = body.getOrDefault("password", "").trim();
 
         if (adminUsername.equals(username) && adminPassword.equals(password)) {
             return ResponseEntity.ok(Map.of(

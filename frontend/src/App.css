@@ -195,3 +195,77 @@ button.tag-btn.active {
   background: rgba(0, 229, 255, 0.2);
   color: #00e5ff;
 }
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 230px;
+  background: #141724;
+  border-right: 1px solid #24293d;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.nav-btn {
+  text-align: left;
+  background: transparent;
+  color: #94a3b8;
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+
+.nav-btn.active {
+  background: rgba(0, 229, 255, 0.14);
+  color: #00e5ff;
+}
+
+.logout-btn {
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  padding: 32px;
+  max-width: 960px;
+}
+
+.page-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.stat-value {
+  font-size: 28px;
+  color: #00e5ff;
+}

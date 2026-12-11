@@ -1,0 +1,258 @@
+.notifications-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.notifications-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.compose-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.char-hint {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: -0.15rem;
+}
+
+.tv-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Simulated Android TV HUD screen frame */
+.tv-hud-frame {
+  position: relative;
+  flex: 1;
+  min-height: 225px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle at 22% 28%, #1a2440 0%, #0d101b 55%, #090b12 100%);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tv-hud-mock-bg {
+  opacity: 0.35;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tv-hud-nav {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+}
+
+.tv-hud-hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+.tv-hud-hero-text strong {
+  font-size: 1.05rem;
+  color: var(--text-primary);
+}
+
+.tv-hud-hero-text span {
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  max-width: 190px;
+}
+
+.tv-hud-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+}
+
+.tv-hud-tile {
+  height: 44px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #242f4d 0%, #151a2a 100%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Floating top-right TV Bell Notification Toast */
+.tv-bell-toast {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: min(82%, 300px);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(16, 21, 34, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--cyan-border);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.tv-bell-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--cyan);
+  color: #0d0e15;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tv-bell-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tv-bell-body strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.tv-bell-body p {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.tv-bell-meta {
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 0.1rem;
+}
+
+/* History table toolbar */
+.history-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.history-filters {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.history-filters .search-input-wrap {
+  width: 210px;
+}
+
+.history-filters .input {
+  height: 34px;
+  padding-left: 2rem;
+  font-size: 0.82rem;
+}
+
+.history-filters .select {
+  height: 34px;
+  width: auto;
+  min-width: 145px;
+  font-size: 0.82rem;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.notif-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 720px;
+}
+
+.notif-table th,
+.notif-table td {
+  padding: 0.75rem 0.65rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+  font-size: 0.84rem;
+}
+
+.notif-table th {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.notif-table tbody tr:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.notif-msg-cell {
+  color: var(--text-secondary);
+  max-width: 320px;
+}
+
+.notif-date-cell {
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-size: 0.79rem;
+}
+
+.notif-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .notifications-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .history-filters .search-input-wrap {
+    width: 100%;
+  }
+
+  .tv-bell-toast {
+    width: calc(100% - 1.8rem);
+  }
+}

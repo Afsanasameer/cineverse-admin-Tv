@@ -143,13 +143,46 @@
   gap: 0.9rem;
 }
 
+.media-type-selector {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  height: 40px;
+}
+
+.media-type-btn {
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.media-type-btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.media-type-btn.active {
+  background-color: var(--cyan-dim);
+  border-color: var(--cyan-border);
+  color: var(--cyan);
+}
+
 .catalog-form-toggle-row {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
 }
 
-.catalog-form-toggle-row > span {
+.catalog-form-toggle-row>span {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
@@ -206,22 +239,22 @@
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
-.switch-input:checked + .switch-track {
+.switch-input:checked+.switch-track {
   background-color: var(--cyan);
   border-color: var(--cyan);
 }
 
-.switch-input:checked + .switch-track::after {
+.switch-input:checked+.switch-track::after {
   transform: translateX(16px);
   background-color: #ffffff;
 }
 
-.switch-control-green .switch-input:checked + .switch-track {
+.switch-control-green .switch-input:checked+.switch-track {
   background-color: var(--success);
   border-color: var(--success);
 }
 
-.switch-input:focus-visible + .switch-track {
+.switch-input:focus-visible+.switch-track {
   box-shadow: 0 0 0 2px var(--cyan);
 }
 
@@ -244,10 +277,12 @@
 
 .segmented-group {
   display: inline-flex;
+  align-items: center;
+  gap: 4px;
   background-color: var(--bg-main);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 2px;
+  border-radius: 9px;
+  padding: 3px;
 }
 
 .segmented-btn {
@@ -256,8 +291,9 @@
   color: var(--text-secondary);
   font-size: 0.78rem;
   font-weight: 600;
-  padding: 0.32rem 0.72rem;
+  padding: 0.34rem 0.85rem;
   border-radius: 6px;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.14s ease, color 0.14s ease;
 }
@@ -286,12 +322,12 @@
 .catalog-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 740px;
+  min-width: 820px;
 }
 
 .catalog-table th,
 .catalog-table td {
-  padding: 0.72rem 0.65rem;
+  padding: 0.78rem 0.85rem;
   text-align: left;
   border-bottom: 1px solid var(--border-color);
   vertical-align: middle;

@@ -49,12 +49,12 @@ npm run dev
 Open the URL shown by Vite (usually `http://localhost:5173`) and sign in.
 
 ### 4. Switch Between Preview Data and Real Data
-`frontend/src/api/adminApi.js` includes a preview flag:
+Open `frontend/src/api/adminApi.js` (line 11):
 ```js
-const ENABLE_MOCK_FALLBACK = true;
+const ENABLE_MOCK_FALLBACK = false;
 ```
-- When `true`, sample data from `mockData.js` is displayed if the backend is offline or returns empty lists (`[]`).
-- Set it to `false` to run strictly against live backend responses and errors.
+- Set to `false` for **live mode** (real Spring Boot database and real error messages).
+- Set to `true` for **dummy preview mode** (loads sample data from `frontend/src/api/mockData.js` if the backend is offline or returns empty `[]` lists).
 
 ### 5. Curate Content & Send Alerts to Android TV
 1. **Catalog & Streams:** Search TMDB, click **+ Import**, optionally add a custom `.mp4`/`.m3u8` stream URL (blank falls back to `sample-30s.mp4`), toggle **Featured** or **Kids Safe**, and save.

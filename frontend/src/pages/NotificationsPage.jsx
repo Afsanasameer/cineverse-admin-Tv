@@ -275,16 +275,32 @@ export default function NotificationsPage() {
               />
             </div>
 
-            <select
-              className="select"
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              aria-label="Filter notifications by status"
-            >
-              <option value="all">Filter: All Alerts</option>
-              <option value="active">Active Only</option>
-              <option value="inactive">Inactive Only</option>
-            </select>
+            <div className="segmented-group" role="group" aria-label="Filter notifications by status">
+              <button
+                type="button"
+                className={`segmented-btn ${statusFilter === 'all' ? 'active' : ''}`}
+                aria-pressed={statusFilter === 'all'}
+                onClick={() => setStatusFilter('all')}
+              >
+                All Alerts
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${statusFilter === 'active' ? 'active' : ''}`}
+                aria-pressed={statusFilter === 'active'}
+                onClick={() => setStatusFilter('active')}
+              >
+                Active
+              </button>
+              <button
+                type="button"
+                className={`segmented-btn ${statusFilter === 'inactive' ? 'active' : ''}`}
+                aria-pressed={statusFilter === 'inactive'}
+                onClick={() => setStatusFilter('inactive')}
+              >
+                Inactive
+              </button>
+            </div>
           </div>
         </div>
 

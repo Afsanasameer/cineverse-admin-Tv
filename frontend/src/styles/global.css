@@ -491,6 +491,39 @@ textarea {
   margin-top: 0.3rem;
 }
 
+/* Segmented Filter Controls */
+.segmented-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 3px;
+}
+
+.segmented-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.34rem 0.85rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.segmented-btn:hover {
+  color: var(--text-primary);
+}
+
+.segmented-btn.active {
+  background-color: var(--bg-elevated);
+  color: var(--cyan);
+}
+
 /* Status Badges */
 .status-badge {
   display: inline-flex;

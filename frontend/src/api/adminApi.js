@@ -8,7 +8,7 @@ import {
 const API_BASE_URL = '/api';
 
 // Set to false before production deployment so offline errors surface directly.
-const ENABLE_MOCK_FALLBACK = true;
+const ENABLE_MOCK_FALLBACK = false;
 
 let mockCatalog = initialMockCatalog.map((item) => ({ ...item }));
 let mockNotifications = initialMockNotifications.map((item) => ({ ...item }));

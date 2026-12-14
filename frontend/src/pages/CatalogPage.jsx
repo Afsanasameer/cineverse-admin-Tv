@@ -206,8 +206,10 @@ export default function CatalogPage() {
       setError('Title is required.');
       return;
     }
-    if (!isValidUrl(form.streamUrl)) {
-      setError('Stream URL must start with http:// or https://.');
+    const normalizedStreamUrl =
+      form.streamUrl.trim().toLowerCase() === 'sample-30s.mp4' ? '' : form.streamUrl.trim();
+    if (!isValidUrl(normalizedStreamUrl)) {
+      setError('Stream URL must start with http:// or https:// (or leave blank for sample-30s.mp4).');
       return;
     }
 
@@ -215,7 +217,7 @@ export default function CatalogPage() {
       tmdbId: Number(form.tmdbId),
       title: form.title.trim(),
       mediaType: form.mediaType,
-      streamUrl: form.streamUrl.trim(),
+      streamUrl: normalizedStreamUrl,
       featured: Boolean(form.featured),
       kidsSafe: Boolean(form.kidsSafe),
       active: form.active !== false,
@@ -436,17 +438,27 @@ export default function CatalogPage() {
                 required
               />
             </label>
-            <label className="form-field">
+            <div className="form-field">
               <span>Media Type</span>
-              <select
-                className="select"
-                value={form.mediaType}
-                onChange={(e) => setForm({ ...form, mediaType: e.target.value })}
-              >
-                <option value="movie">Movie</option>
-                <option value="tv">TV Series</option>
-              </select>
-            </label>
+              <div className="media-type-selector" role="group" aria-label="Select media type">
+                <button
+                  type="button"
+                  className={`media-type-btn ${form.mediaType === 'movie' ? 'active' : ''}`}
+                  aria-pressed={form.mediaType === 'movie'}
+                  onClick={() => setForm({ ...form, mediaType: 'movie' })}
+                >
+                  Movie
+                </button>
+                <button
+                  type="button"
+                  className={`media-type-btn ${form.mediaType === 'tv' ? 'active' : ''}`}
+                  aria-pressed={form.mediaType === 'tv'}
+                  onClick={() => setForm({ ...form, mediaType: 'tv' })}
+                >
+                  TV Series
+                </button>
+              </div>
+            </div>
 
             <div className="catalog-form-buttons">
               <button type="submit" className="btn btn-primary" disabled={saving}>
@@ -470,11 +482,11 @@ export default function CatalogPage() {
 
           <div className="catalog-form-col">
             <label className="form-field">
-              <span>Stream URL</span>
+              <span>Stream URL (optional)</span>
               <input
                 className="input"
                 type="url"
-                placeholder="https://example.com/stream.m3u8 or .mp4"
+                placeholder="Leave blank for sample-30s.mp4, or paste https://..."
                 value={form.streamUrl}
                 onChange={(e) => setForm({ ...form, streamUrl: e.target.value })}
               />
